@@ -22,8 +22,17 @@ def ingest(reset: bool = True) -> int:
         delete_collection(COLLECTION)
     ensure_collection(COLLECTION)
 
-    chunks = chunk_testcases_csv(cfg.testcases_csv)
-    log.info(f"Parsed {len(chunks)} test cases from {cfg.testcases_csv}")
+    csv_dir = Path(cfg.csv_dir)
+    csv_files = list(csv_dir.glob("*.csv"))
+    
+    chunks = []
+    for fpath in csv_files:
+        try:
+            file_chunks = chunk_testcases_csv(fpath)
+            chunks.extend(file_chunks)
+            log.info(f"Parsed {len(file_chunks)} test cases from {fpath.name}")
+        except Exception as e:
+            log.warning(f"Failed to process {fpath}: {e}")
 
     if not chunks:
         return 0

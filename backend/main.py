@@ -265,7 +265,7 @@ async def upload_document(collection: str, request: Request):
         target_dir = cfg.pdfs_dir
     elif collection == "testcases":
         # Excel / CSV files
-        target_dir = os.path.dirname(cfg.testcases_csv)
+        target_dir = cfg.csv_dir
     elif collection == "jira":
         target_dir = cfg.jira_md_dir
     else:

@@ -34,7 +34,7 @@ class Settings(BaseSettings):
     # ── Source paths ─────────────────────────────────
     selenium_repo_dir: str = str(_PROJECT_ROOT / "data" / "selenium_repo")
     playwright_repo_dir: str = str(_PROJECT_ROOT / "data" / "playwright_repo")
-    testcases_csv: str = str(_PROJECT_ROOT / "data" / "csv" / "testcases_vwo_100.csv")
+    csv_dir: str = str(_PROJECT_ROOT / "data" / "csv")
     pdfs_dir: str = str(_PROJECT_ROOT / "data" / "pdf")
     jira_md_dir: str = str(_PROJECT_ROOT / "data" / "md")
 
