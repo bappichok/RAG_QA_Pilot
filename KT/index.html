@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Copilot - Knowledge Transfer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fcfcfc; }
+        .sidebar-link { padding: 0.5rem 1rem; margin-bottom: 0.25rem; display: block; color: #4b5563; font-size: 0.875rem; transition: all 0.2s; cursor: pointer; }
+        .sidebar-link:hover { background-color: #f3f4f6; border-radius: 0.375rem; }
+        .sidebar-link.active { background-color: #ecfdf5; color: #047857; font-weight: 500; border-radius: 0.375rem; }
+        
+        .tab-btn { padding: 0.5rem 1rem; font-size: 0.875rem; font-weight: 500; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid transparent; cursor: pointer; }
+        .tab-btn:hover { color: #374151; }
+        .tab-btn.active { color: #10b981; border-bottom-color: #10b981; }
+
+        .content-section { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .content-section.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge-green { background-color: #ecfdf5; color: #047857; padding: 0.125rem 0.5rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+        .badge-amber { background-color: #fffbeb; color: #b45309; padding: 0.125rem 0.5rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+        .badge-blue { background-color: #eff6ff; color: #1d4ed8; padding: 0.125rem 0.5rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 border-r border-gray-200 bg-white flex flex-col h-full flex-shrink-0">
+        <div class="p-4 border-b border-gray-100 flex items-center space-x-2">
+            <div class="w-6 h-6 rounded bg-green-500 text-white flex items-center justify-center font-bold text-xs">Q</div>
+            <span class="font-bold text-gray-800">QA Copilot KT</span>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto p-4">
+            <div class="mb-6">
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-4">Overview</p>
+                <a onclick="switchSection('architecture')" id="link-architecture" class="sidebar-link active">1. Architecture</a>
+                <a onclick="switchSection('explorer')" id="link-explorer" class="sidebar-link">2. RAG Explorer (Debugger)</a>
+                <a onclick="switchSection('components')" id="link-components" class="sidebar-link">3. Core Components</a>
+            </div>
+            
+            <div>
+                <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-4">Collections</p>
+                <div class="px-4 space-y-2">
+                    <div class="flex items-center justify-between text-xs"><span class="text-gray-600">Selenium Code</span><span class="badge-blue">21</span></div>
+                    <div class="flex items-center justify-between text-xs"><span class="text-gray-600">Playwright Code</span><span class="badge-blue">582</span></div>
+                    <div class="flex items-center justify-between text-xs"><span class="text-gray-600">Test Cases</span><span class="badge-amber">100</span></div>
+                    <div class="flex items-center justify-between text-xs"><span class="text-gray-600">PDF Docs</span><span class="badge-amber">49</span></div>
+                    <div class="flex items-center justify-between text-xs"><span class="text-gray-600">JIRA Bugs</span><span class="badge-amber">20</span></div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto bg-white">
+        
+        <!-- Header -->
+        <header class="bg-white border-b border-gray-200 px-8 py-6 sticky top-0 z-10">
+            <p class="text-sm text-green-600 font-medium mb-1">Chapter 09 · Complete Guide 2026</p>
+            <h1 class="text-3xl font-bold text-gray-900 mb-4">QA Copilot Architecture & Debugger</h1>
+            <p class="text-gray-600 max-w-3xl">A production-grade RAG system grounded in 5 heterogeneous QA artifact sources: Selenium, Playwright, Test Cases, Product PDFs, and JIRA Bug Reports. Built for QA engineers to query complex testing ecosystems.</p>
+        </header>
+
+        <div class="p-8 max-w-5xl">
+
+            <!-- Section 1: Architecture -->
+            <section id="section-architecture" class="content-section active">
+                <div class="flex space-x-6 border-b border-gray-200 mb-6">
+                    <button class="tab-btn active">Diagram</button>
+                    <button class="tab-btn" onclick="alert('See component details in section 3')">Details</button>
+                </div>
+
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 mb-8">
+                    <h3 class="text-lg font-semibold mb-4 text-gray-800">End-to-End Request Flow</h3>
+                    <div class="bg-white rounded p-4 border border-gray-100 flex justify-center">
+                        <pre class="mermaid">
+flowchart TD
+    User([User Query]) --> API[FastAPI Chat Endpoint]
+    
+    subgraph Reasoning Layer
+        API --> Rewriter{Query Rewriter}
+        Rewriter --> Router{Intent Router}
+    end
+    
+    subgraph Retrieval Layer
+        Router -- "Selects Collections" --> Embedder[BGE-M3 Embedder]
+        Embedder -- "Dense + Sparse Vectors" --> Qdrant[(Qdrant Vector DB)]
+        
+        Qdrant -.-> C1[selenium_code]
+        Qdrant -.-> C2[playwright_code]
+        Qdrant -.-> C3[vwo_testcases]
+        Qdrant -.-> C4[vwo_docs]
+        Qdrant -.-> C5[vwo_bugs]
+        
+        Qdrant -- "Top-K per collection" --> Reranker[BGE Cross-Encoder]
+    end
+    
+    subgraph Generation Layer
+        Reranker -- "Top 4 Reranked Chunks" --> PromptBuilder[Context Builder]
+        PromptBuilder --> LLM[Groq Llama-3 70B/120B]
+    end
+    
+    LLM -- "SSE Stream w/ Citations" --> UI([Frontend UI])
+    
+    classDef llm fill:#fef3c7,stroke:#d97706,stroke-width:1px;
+    classDef db fill:#ecfdf5,stroke:#059669,stroke-width:1px;
+    classDef core fill:#eff6ff,stroke:#2563eb,stroke-width:1px;
+    
+    class Rewriter,Router,LLM llm;
+    class Qdrant,C1,C2,C3,C4,C5 db;
+    class Embedder,Reranker,PromptBuilder core;
+                        </pre>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="border border-gray-200 rounded-lg p-5 bg-white shadow-sm">
+                        <h4 class="font-semibold text-gray-800 mb-2">Multi-Collection Strategy</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed">Unlike flat RAG systems, QA Copilot isolates data into specific collections. The <strong>Intent Router</strong> uses a zero-shot LLM prompt to dynamically decide which databases to search based on the query semantics (e.g., querying only <code>vwo_bugs</code> for defect questions).</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg p-5 bg-white shadow-sm">
+                        <h4 class="font-semibold text-gray-800 mb-2">Hybrid Search & Fusion</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed">Retrieval utilizes <strong>BGE-M3</strong> to generate both Dense (semantic) and Sparse (keyword/BM25) vectors. Qdrant performs a hybrid search combining these signals using <strong>Reciprocal Rank Fusion (RRF)</strong> to ensure both conceptual and exact keyword matches are found.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: RAG Explorer -->
+            <section id="section-explorer" class="content-section">
+                <div class="mb-6 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">RAG Explorer Dashboard</h2>
+                        <p class="text-sm text-gray-500 mt-1">Debug the retrieval pipeline step-by-step for a given query.</p>
+                    </div>
+                    <span class="badge-green">Live Debug Mode</span>
+                </div>
+
+                <!-- Query Input -->
+                <div class="bg-white border border-gray-300 rounded-lg p-4 mb-6 shadow-sm focus-within:ring-2 focus-within:ring-green-500 focus-within:border-green-500 transition-all">
+                    <label class="block text-xs font-medium text-gray-500 mb-2">TEST QUERY</label>
+                    <div class="flex gap-4">
+                        <input type="text" id="debug-query" value="What are the preconditions for the Admin login test case?" class="flex-1 outline-none text-gray-800 text-lg font-medium bg-transparent" />
+                        <button onclick="runSimulatedDebug()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-medium text-sm transition-colors">Run Trace</button>
+                    </div>
+                </div>
+
+                <!-- Trace Results (Hidden initially) -->
+                <div id="trace-results" class="space-y-6 hidden">
+                    
+                    <!-- Step 1: Routing -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <div class="bg-gray-50 px-4 py-3 border-b border-gray-200 flex justify-between items-center">
+                            <span class="font-semibold text-gray-700 text-sm flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs">1</span> Intent Router</span>
+                            <span class="text-xs text-gray-400">Model: Groq Llama-3</span>
+                        </div>
+                        <div class="p-4 bg-white">
+                            <p class="text-sm text-gray-600 mb-3">The router analyzed the query and selected the following collections to search:</p>
+                            <div class="flex gap-2">
+                                <span class="bg-blue-50 border border-blue-200 text-blue-700 px-3 py-1 rounded text-sm font-mono">["vwo_testcases"]</span>
+                                <span class="text-sm text-gray-400 self-center italic">Confidence: High</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Retrieval -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <div class="bg-gray-50 px-4 py-3 border-b border-gray-200 flex justify-between items-center">
+                            <span class="font-semibold text-gray-700 text-sm flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs">2</span> Hybrid Retrieval & Reranking</span>
+                            <span class="text-xs text-gray-400">Qdrant RRF + BGE-Reranker</span>
+                        </div>
+                        <div class="p-4 bg-white">
+                            <p class="text-sm text-gray-600 mb-3">Top 2 chunks selected to build the context window:</p>
+                            
+                            <div class="space-y-3">
+                                <!-- Chunk A -->
+                                <div class="border border-green-200 bg-green-50 rounded p-3 relative">
+                                    <div class="absolute top-3 right-3 text-xs font-mono font-bold text-green-700">Score: 0.892</div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="badge-amber text-xs">vwo_testcases</span>
+                                        <span class="text-xs font-medium text-gray-500">ID: TC-104</span>
+                                    </div>
+                                    <div class="text-sm text-gray-800 font-mono bg-white p-2 border border-green-100 rounded">
+                                        Summary: Validate Admin Login with Valid Credentials<br/>
+                                        Module: Authentication<br/>
+                                        Preconditions: 1. User must exist in DB with Admin role. 2. Account must not be locked.<br/>
+                                        Steps: Navigate to /login, Enter credentials, Click submit.
+                                    </div>
+                                </div>
+                                
+                                <!-- Chunk B -->
+                                <div class="border border-gray-200 bg-gray-50 rounded p-3 relative opacity-80">
+                                    <div class="absolute top-3 right-3 text-xs font-mono font-bold text-gray-500">Score: 0.615</div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="badge-amber text-xs">vwo_testcases</span>
+                                        <span class="text-xs font-medium text-gray-500">ID: TC-105</span>
+                                    </div>
+                                    <div class="text-sm text-gray-600 font-mono bg-white p-2 border border-gray-100 rounded">
+                                        Summary: Validate User Login with Invalid Password<br/>
+                                        Module: Authentication<br/>
+                                        Preconditions: App must be accessible.<br/>
+                                        Steps: Enter valid email, wrong password. Verify error message.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Generation -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden border-l-4 border-l-green-500">
+                        <div class="bg-gray-50 px-4 py-3 border-b border-gray-200 flex justify-between items-center">
+                            <span class="font-semibold text-gray-700 text-sm flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-green-100 text-green-700 flex items-center justify-center text-xs">3</span> Final LLM Generation</span>
+                            <span class="text-xs text-gray-400">Streaming Response</span>
+                        </div>
+                        <div class="p-4 bg-white">
+                            <div class="prose prose-sm text-gray-800 max-w-none">
+                                <p>Based on test case <strong>TC-104</strong> [1], the preconditions for the Admin login test case are:</p>
+                                <ul>
+                                    <li>The user must already exist in the database with the <code>Admin</code> role.</li>
+                                    <li>The account must not be in a locked state.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Section 3: Components -->
+            <section id="section-components" class="content-section">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Core Components Breakdown</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Component Card -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-gray-800">AST Code Chunking</h3>
+                            <span class="bg-purple-100 text-purple-700 text-xs font-bold px-2 py-1 rounded">Tree-sitter</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4 h-16">Unlike naive text splitting, QA Copilot parses Java and TypeScript using <code>tree-sitter</code> to chunk code strictly by functions and classes, preserving semantic boundaries.</p>
+                        <div class="bg-gray-50 rounded p-3 text-xs font-mono text-gray-500 border border-gray-100">
+                            backend/lib/chunking_code.py
+                        </div>
+                    </div>
+
+                    <!-- Component Card -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-gray-800">Dual-Vector Embeddings</h3>
+                            <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded">BAAI/bge-m3</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4 h-16">Produces both a 1024-dim dense semantic vector and a sparse lexical vector (similar to SPLADE) to capture both contextual meaning and exact technical jargon.</p>
+                        <div class="bg-gray-50 rounded p-3 text-xs font-mono text-gray-500 border border-gray-100">
+                            backend/lib/embeddings.py
+                        </div>
+                    </div>
+
+                    <!-- Component Card -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-gray-800">Hybrid Vector DB</h3>
+                            <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">Qdrant</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4 h-16">Manages 5 isolated collections. Executes Reciprocal Rank Fusion (RRF) at the database level to merge dense and sparse search results seamlessly.</p>
+                        <div class="bg-gray-50 rounded p-3 text-xs font-mono text-gray-500 border border-gray-100">
+                            backend/lib/qdrant_store.py
+                        </div>
+                    </div>
+
+                    <!-- Component Card -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-gray-800">Cross-Encoder Reranking</h3>
+                            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded">bge-reranker</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4 h-16">Takes the top ~12 results from Qdrant and scores them directly against the query using a cross-encoder model to identify the absolute top 4 most relevant chunks.</p>
+                        <div class="bg-gray-50 rounded p-3 text-xs font-mono text-gray-500 border border-gray-100">
+                            backend/lib/reranker.py
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        function switchSection(sectionId) {
+            // Update sidebar links
+            document.querySelectorAll('.sidebar-link').forEach(el => el.classList.remove('active'));
+            document.getElementById('link-' + sectionId).classList.add('active');
+            
+            // Update content sections
+            document.querySelectorAll('.content-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('section-' + sectionId).classList.add('active');
+        }
+
+        function runSimulatedDebug() {
+            const traceDiv = document.getElementById('trace-results');
+            const btn = document.querySelector('button');
+            
+            // Reset
+            traceDiv.classList.add('hidden');
+            btn.innerText = 'Running...';
+            btn.classList.add('opacity-75');
+            
+            // Simulate delay
+            setTimeout(() => {
+                traceDiv.classList.remove('hidden');
+                btn.innerText = 'Run Trace';
+                btn.classList.remove('opacity-75');
+            }, 800);
+        }
+    </script>
+</body>
+</html>

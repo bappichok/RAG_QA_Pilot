@@ -1,0 +1,124 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 1972 >>
+stream
+BT
+/F1 10 Tf
+50 780 Td
+13 TL
+(=== VWO Heatmaps & Session Recordings - PRD ===) '
+(Product: VWO \(Visual Website Optimizer\)) '
+(Module: Heatmaps & Session Recordings) '
+(Version: 5.1) '
+(Author: Product Team) '
+(Date: 2025-03-10) '
+() '
+(1. Overview) '
+(VWO Heatmaps provides visual representation of user interaction data including click maps, scroll maps, and attention maps. Session Recordings capture individual user sessions for qualitative analysis.) '
+() '
+(2. Heatmap Types) '
+(2.1 Click Heatmap) '
+(- Aggregates all click events on a page) '
+(- Color gradient: blue \(low\) to red \(high density\)) '
+(- Supports: links, buttons, images, form fields, dead clicks) '
+(- Minimum data threshold: 100 clicks before rendering) '
+() '
+(2.2 Scroll Heatmap) '
+(- Shows percentage of visitors reaching each scroll depth) '
+(- Fold line indicator \(above/below the fold\)) '
+(- Average scroll depth percentage) '
+(- Attention-weighted time analysis) '
+() '
+(2.3 Mouse Movement Heatmap) '
+(- Tracks cursor position \(sampled at 100ms intervals\)) '
+(- Correlates with eye-tracking patterns) '
+(- Useful for form field analysis and content engagement) '
+() '
+(3. Session Recordings) '
+(3.1 Recording Configuration) '
+(- Recording rate: 1-100% of visitors \(configurable\)) '
+(- Maximum recording duration: 30 minutes) '
+(- Storage: 90 days retention \(Enterprise\), 30 days \(Pro\)) '
+(- Excluded elements: passwords, credit cards \(auto-masked\)) '
+() '
+(3.2 Playback Features) '
+(- Speed controls: 1x, 2x, 4x, 8x) '
+(- Skip idle periods \(>3 seconds of inactivity\)) '
+(- Click/scroll event timeline) '
+(- Tab switching and rage click indicators) '
+(- Shareable recording links with expiry) '
+() '
+(4. Screenshot Capture) '
+(- DOM-based screenshot rendering) '
+(- Handles: dynamic content, lazy loading, infinite scroll) '
+(- Viewport sizes: desktop \(1920x1080\), tablet \(768x1024\), mobile \(375x812\)) '
+(- Screenshot refresh: manual or scheduled \(daily/weekly\)) '
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 1139 >>
+stream
+BT
+/F1 10 Tf
+50 780 Td
+13 TL
+(=== Technical Architecture & API ===) '
+(5. Technical Architecture) '
+(5.1 Data Collection) '
+(- Lightweight JS snippet \(< 30KB gzipped\)) '
+(- Async loading, no impact on page load time) '
+(- Event batching: sends data every 5 seconds or on page unload) '
+(- Supports SPA: automatic route change detection) '
+() '
+(5.2 Processing Pipeline) '
+(- Raw events → aggregation service → heatmap tiles) '
+(- Tile-based rendering for fast loading on large pages) '
+(- Pre-computed aggregations for common time ranges) '
+(- CDN-cached screenshots and tile data) '
+() '
+(6. Privacy & Compliance) '
+(- GDPR: consent mode integration) '
+(- Auto-masking of PII \(configurable CSS selectors\)) '
+(- IP anonymization option) '
+(- Data processing agreement \(DPA\) available) '
+() '
+(7. API Endpoints) '
+(- POST /api/v2/heatmaps/create - Create new heatmap) '
+(- GET /api/v2/heatmaps/{id}/data - Get heatmap data) '
+(- GET /api/v2/recordings/list - List session recordings) '
+(- GET /api/v2/recordings/{id}/playback - Get recording playback data) '
+(- POST /api/v2/heatmaps/{id}/screenshot - Trigger screenshot capture) '
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000002215 00000 n 
+0000002341 00000 n 
+0000003536 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3662
+%%EOF

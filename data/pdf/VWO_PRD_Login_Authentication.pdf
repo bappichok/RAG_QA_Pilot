@@ -1,0 +1,119 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 1730 >>
+stream
+BT
+/F1 10 Tf
+50 780 Td
+13 TL
+(=== VWO Login & Authentication - Product Requirements Document ===) '
+(Product: VWO \(Visual Website Optimizer\)) '
+(Module: Login & Authentication) '
+(Version: 4.2) '
+(Author: Product Team) '
+(Date: 2025-01-15) '
+() '
+(1. Overview) '
+(The Login & Authentication module provides secure access to the VWO platform. It supports email/password login, SSO \(SAML 2.0, OAuth 2.0\), and two-factor authentication \(2FA\) via TOTP and SMS.) '
+() '
+(2. User Roles) '
+(- Owner: Full platform access, billing management) '
+(- Admin: Account settings, user management, all features) '
+(- Editor: Create and modify campaigns, heatmaps, surveys) '
+(- Viewer: Read-only access to reports and dashboards) '
+() '
+(3. Login Flow) '
+(3.1 Standard Login) '
+(- User navigates to app.vwo.com) '
+(- Enters email and password) '
+(- System validates credentials against auth service) '
+(- On success: redirect to Dashboard) '
+(- On failure: show error, increment attempt counter) '
+(- After 5 failed attempts: lock account for 15 minutes) '
+() '
+(3.2 SSO Integration) '
+(- Supports Okta, Azure AD, Google Workspace, OneLogin) '
+(- SAML 2.0 assertion validation) '
+(- JIT \(Just-In-Time\) provisioning for new SSO users) '
+(- Fallback to email login if SSO provider is unavailable) '
+() '
+(3.3 Two-Factor Authentication) '
+(- Optional but recommended for Owner and Admin roles) '
+(- TOTP via authenticator apps \(Google Authenticator, Authy\)) '
+(- Backup codes: 10 one-time recovery codes) '
+(- SMS fallback \(deprecated, will be removed in v5.0\)) '
+() '
+(4. Session Management) '
+(- JWT tokens with 24-hour expiry) '
+(- Refresh token rotation) '
+(- Concurrent session limit: 5 per user) '
+(- Idle timeout: 30 minutes) '
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 1013 >>
+stream
+BT
+/F1 10 Tf
+50 780 Td
+13 TL
+(=== Security Requirements ===) '
+(5. Security Requirements) '
+() '
+(5.1 Password Policy) '
+(- Minimum 8 characters) '
+(- Must contain: uppercase, lowercase, number, special character) '
+(- Password history: last 12 passwords cannot be reused) '
+(- Maximum age: 90 days \(configurable per account\)) '
+() '
+(5.2 Rate Limiting) '
+(- Login attempts: 5 per minute per IP) '
+(- API key requests: 100 per hour) '
+(- Password reset: 3 per hour per email) '
+() '
+(5.3 Audit Logging) '
+(- All login events logged with: timestamp, IP, user agent, result) '
+(- Failed attempts include: reason \(wrong password, locked account, expired\)) '
+(- Logs retained for 365 days) '
+(- Exportable via API and CSV download) '
+() '
+(6. API Endpoints) '
+(- POST /api/v2/auth/login - Standard login) '
+(- POST /api/v2/auth/sso - SSO callback) '
+(- POST /api/v2/auth/2fa/verify - 2FA verification) '
+(- POST /api/v2/auth/logout - Session termination) '
+(- GET /api/v2/auth/session - Session status check) '
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000001973 00000 n 
+0000002099 00000 n 
+0000003164 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3290
+%%EOF

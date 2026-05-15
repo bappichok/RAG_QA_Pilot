@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #334155;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white border border-gray-200 rounded-xl shadow-sm;
+  }
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:shadow-md hover:border-gray-300;
+  }
+
+  /* Citation chip colors by source type */
+  .citation-chip {
+    @apply inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded cursor-pointer
+           transition-all duration-200 hover:scale-110 hover:ring-2 ring-offset-1 ring-offset-white;
+  }
+  .citation-chip-code { @apply bg-blue-100 text-blue-700 hover:ring-blue-300; }
+  .citation-chip-testcase { @apply bg-emerald-100 text-emerald-700 hover:ring-emerald-300; }
+  .citation-chip-pdf { @apply bg-purple-100 text-purple-700 hover:ring-purple-300; }
+  .citation-chip-jira { @apply bg-amber-100 text-amber-700 hover:ring-amber-300; }
+
+  /* Priority badges */
+  .badge-p0 { @apply bg-rose-100 text-rose-700 border border-rose-200; }
+  .badge-p1 { @apply bg-amber-100 text-amber-700 border border-amber-200; }
+  .badge-p2 { @apply bg-blue-100 text-blue-700 border border-blue-200; }
+  .badge-p3 { @apply bg-gray-100 text-gray-700 border border-gray-200; }
+
+  /* Status badges */
+  .badge-open { @apply bg-rose-100 text-rose-700; }
+  .badge-in-progress { @apply bg-amber-100 text-amber-700; }
+  .badge-resolved { @apply bg-emerald-100 text-emerald-700; }
+
+  /* Markdown rendering in chat */
+  .markdown-body h1 { @apply text-xl font-bold mb-3 text-gray-900; }
+  .markdown-body h2 { @apply text-lg font-semibold mb-2 mt-4 text-gray-800; }
+  .markdown-body h3 { @apply text-base font-semibold mb-2 mt-3 text-gray-800; }
+  .markdown-body p { @apply mb-3 leading-relaxed text-gray-700; }
+  .markdown-body ul { @apply list-disc list-outside ml-4 mb-3 space-y-1 text-gray-700; }
+  .markdown-body ol { @apply list-decimal list-outside ml-4 mb-3 space-y-1 text-gray-700; }
+  .markdown-body li { @apply leading-relaxed; }
+  .markdown-body code {
+    @apply bg-gray-100 text-emerald-600 px-1.5 py-0.5 rounded text-sm font-mono border border-gray-200;
+  }
+  .markdown-body pre {
+    @apply bg-gray-50 border border-gray-200 rounded-lg p-4 mb-4 overflow-x-auto;
+  }
+  .markdown-body pre code {
+    @apply bg-transparent p-0 text-gray-800 border-none font-mono text-sm;
+  }
+  .markdown-body blockquote {
+    @apply border-l-4 border-emerald-500 bg-emerald-50 pl-4 py-2 italic text-gray-700 mb-3 rounded-r;
+  }
+  
+  /* Tables formatting fix */
+  .markdown-body table {
+    @apply w-full border-collapse mb-4 text-sm text-left text-gray-600;
+  }
+  .markdown-body thead {
+    @apply text-xs text-gray-700 uppercase bg-gray-50;
+  }
+  .markdown-body th {
+    @apply border border-gray-200 px-4 py-3 font-semibold;
+  }
+  .markdown-body td {
+    @apply border border-gray-200 px-4 py-2;
+  }
+  .markdown-body tbody tr {
+    @apply bg-white border-b hover:bg-gray-50;
+  }
+
+  /* Streaming cursor */
+  .streaming-cursor::after {
+    content: '▋';
+    @apply text-emerald-500 animate-pulse-soft ml-1 align-middle inline-block;
+  }
+}

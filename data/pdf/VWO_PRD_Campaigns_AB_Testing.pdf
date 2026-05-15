@@ -1,0 +1,129 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 1869 >>
+stream
+BT
+/F1 10 Tf
+50 780 Td
+13 TL
+(=== VWO Campaigns & A/B Testing - PRD ===) '
+(Product: VWO \(Visual Website Optimizer\)) '
+(Module: Campaigns & A/B Testing) '
+(Version: 6.0) '
+(Author: Product Team) '
+(Date: 2025-04-05) '
+() '
+(1. Overview) '
+(The Campaigns module is the core of VWO, enabling creation and management of A/B tests, multivariate tests \(MVT\), split URL tests, and personalization campaigns.) '
+() '
+(2. Campaign Types) '
+(2.1 A/B Testing) '
+(- Control vs 1+ variations) '
+(- Visual editor \(WYSIWYG\) for non-technical users) '
+(- Code editor for custom JS/CSS modifications) '
+(- Traffic allocation: manual or Bayesian multi-armed bandit) '
+() '
+(2.2 Multivariate Testing \(MVT\)) '
+(- Test multiple elements simultaneously) '
+(- Full factorial or fractional factorial designs) '
+(- Element-level and combination-level results) '
+(- Minimum traffic requirement calculator) '
+() '
+(2.3 Split URL Testing) '
+(- Redirect traffic between different URLs) '
+(- Supports: different pages, subdomains, query parameters) '
+(- 302 redirect \(temporary\) by default) '
+(- URL pattern matching with regex support) '
+() '
+(3. Targeting & Segmentation) '
+(3.1 URL Targeting) '
+(- Exact match, contains, regex, wildcard) '
+(- Include/exclude URL patterns) '
+(- Query parameter conditions) '
+() '
+(3.2 Visitor Targeting) '
+(- Device type, browser, OS) '
+(- Geographic location \(country, state, city\)) '
+(- New vs returning visitors) '
+(- Custom JavaScript conditions) '
+(- Cookie-based targeting) '
+(- Third-party integrations \(Google Analytics segments, DMP\)) '
+() '
+(4. Statistical Engine) '
+(- Bayesian statistical model \(default\)) '
+(- Frequentist option available) '
+(- Minimum detectable effect \(MDE\) calculator) '
+(- Sample size estimator) '
+(- Sequential testing support \(no peeking problem\)) '
+(- False discovery rate control for multiple goals) '
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 1124 >>
+stream
+BT
+/F1 10 Tf
+50 780 Td
+13 TL
+(=== Campaign Lifecycle & API ===) '
+(5. Campaign Lifecycle) '
+(5.1 States) '
+(- Draft → Running → Paused → Completed → Archived) '
+(- Scheduled start/end dates with timezone support) '
+(- Auto-stop on statistical significance) '
+(- Winner declaration \(manual or automatic\)) '
+() '
+(5.2 Variation Management) '
+(- Add/remove variations while campaign is in draft) '
+(- Variation weights: equal distribution or custom) '
+(- Variation preview with QA mode) '
+(- Variation-specific goals) '
+() '
+(6. Integrations) '
+(- Google Analytics 4: automatic event forwarding) '
+(- Adobe Analytics: data connector) '
+(- Webhook: real-time campaign events) '
+(- Slack: campaign status notifications) '
+(- REST API: full programmatic control) '
+() '
+(7. API Endpoints) '
+(- POST /api/v2/campaigns/create - Create campaign) '
+(- PUT /api/v2/campaigns/{id}/status - Update status) '
+(- GET /api/v2/campaigns/{id}/results - Get results) '
+(- POST /api/v2/campaigns/{id}/variations - Add variation) '
+(- GET /api/v2/campaigns/list - List all campaigns) '
+(- DELETE /api/v2/campaigns/{id} - Archive campaign) '
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000002112 00000 n 
+0000002238 00000 n 
+0000003422 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3548
+%%EOF

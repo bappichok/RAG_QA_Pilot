@@ -1,0 +1,301 @@
+id,jira_id,summary,module,priority,severity,labels,preconditions,steps,expected_result,test_type,owner,sprint,status
+TC-0001,VWO-2452,Verify login permission check for admin user,Login,P1,Blocker,dashboard;ui,User logged in as viewer; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login displays correctly,Functional,neha,Sprint-28,Draft
+TC-0002,VWO-9366,Verify heatmaps validation for admin user,Heatmaps,P2,Minor,ui;heatmap,User logged in as viewer; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps saves successfully,E2E,ankit,Sprint-22,Active
+TC-0003,VWO-6804,Verify reports data persistence for API client,Reports,P2,Major,auth;performance,User logged in as editor; VWO app accessible,"1. Navigate to Reports page
+2. Perform action
+3. Verify result",Reports redirects properly,Negative,priya,Sprint-24,Active
+TC-0004,VWO-8144,Verify campaigns state management for admin user,Campaigns,P1,Minor,dashboard,User logged in as admin; VWO app accessible,"1. Navigate to Campaigns page
+2. Perform action
+3. Verify result",Campaigns returns valid response,Negative,bappi,Sprint-24,Draft
+TC-0005,VWO-3977,Verify reports state management for guest user,Reports,P2,Minor,heatmap;dashboard;survey,User logged in as editor; VWO app accessible,"1. Navigate to Reports page
+2. Perform action
+3. Verify result",Reports saves successfully,Regression,pramod,Sprint-26,Review
+TC-0006,VWO-5973,Verify settings error handling for admin user,Settings,P0,Critical,api;heatmap,User logged in as editor; VWO app accessible,"1. Navigate to Settings page
+2. Perform action
+3. Verify result",Settings displays correctly,E2E,priya,Sprint-25,Draft
+TC-0007,VWO-7835,Verify settings validation for guest user,Settings,P2,Minor,admin;api,User logged in as editor; VWO app accessible,"1. Navigate to Settings page
+2. Perform action
+3. Verify result",Settings displays correctly,Integration,ankit,Sprint-21,Deprecated
+TC-0008,VWO-7020,Verify admin data persistence for guest user,Admin,P1,Minor,campaign,User logged in as viewer; VWO app accessible,"1. Navigate to Admin page
+2. Perform action
+3. Verify result",Admin shows error message,E2E,neha,Sprint-26,Deprecated
+TC-0009,VWO-8387,Verify dashboard functionality for guest user,Dashboard,P1,Minor,security,User logged in as editor; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard redirects properly,E2E,ankit,Sprint-23,Draft
+TC-0010,VWO-5132,Verify heatmaps filter behavior for guest user,Heatmaps,P1,Critical,login;campaign,User logged in as admin; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps redirects properly,Integration,neha,Sprint-24,Deprecated
+TC-0011,VWO-9300,Verify surveys validation for API client,Surveys,P0,Minor,auth;security,User logged in as viewer; VWO app accessible,"1. Navigate to Surveys page
+2. Perform action
+3. Verify result",Surveys saves successfully,Regression,priya,Sprint-29,Deprecated
+TC-0012,VWO-9101,Verify heatmaps validation for API client,Heatmaps,P1,Major,campaign;login;dashboard,User logged in as editor; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps redirects properly,Smoke,bappi,Sprint-29,Review
+TC-0013,VWO-8398,Verify settings filter behavior for API client,Settings,P3,Blocker,api;login;ui,User logged in as viewer; VWO app accessible,"1. Navigate to Settings page
+2. Perform action
+3. Verify result",Settings returns valid response,E2E,neha,Sprint-27,Review
+TC-0014,VWO-3975,Verify dashboard data persistence for admin user,Dashboard,P1,Minor,ui;heatmap,User logged in as admin; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard saves successfully,Negative,pramod,Sprint-22,Deprecated
+TC-0015,VWO-7733,Verify surveys filter behavior for API client,Surveys,P0,Blocker,heatmap,User logged in as editor; VWO app accessible,"1. Navigate to Surveys page
+2. Perform action
+3. Verify result",Surveys displays correctly,Smoke,pramod,Sprint-25,Deprecated
+TC-0016,VWO-5447,Verify heatmaps UI rendering for admin user,Heatmaps,P3,Major,heatmap;survey,User logged in as editor; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps displays correctly,Smoke,neha,Sprint-27,Review
+TC-0017,VWO-3097,Verify campaigns error handling for admin user,Campaigns,P0,Blocker,heatmap;admin,User logged in as viewer; VWO app accessible,"1. Navigate to Campaigns page
+2. Perform action
+3. Verify result",Campaigns redirects properly,Regression,pramod,Sprint-27,Active
+TC-0018,VWO-1844,Verify login navigation for standard user,Login,P0,Blocker,campaign;ui,User logged in as admin; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login displays correctly,Boundary,bappi,Sprint-28,Active
+TC-0019,VWO-2604,Verify heatmaps permission check for standard user,Heatmaps,P3,Minor,heatmap;survey;dashboard,User logged in as viewer; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps returns valid response,Integration,ankit,Sprint-24,Draft
+TC-0020,VWO-5686,Verify campaigns API response for standard user,Campaigns,P1,Major,dashboard,User logged in as viewer; VWO app accessible,"1. Navigate to Campaigns page
+2. Perform action
+3. Verify result",Campaigns saves successfully,Integration,priya,Sprint-24,Review
+TC-0021,VWO-7823,Verify admin permission check for guest user,Admin,P2,Critical,campaign,User logged in as viewer; VWO app accessible,"1. Navigate to Admin page
+2. Perform action
+3. Verify result",Admin displays correctly,Negative,neha,Sprint-25,Draft
+TC-0022,VWO-4409,Verify admin validation for admin user,Admin,P1,Blocker,survey;campaign,User logged in as admin; VWO app accessible,"1. Navigate to Admin page
+2. Perform action
+3. Verify result",Admin redirects properly,Integration,ankit,Sprint-24,Active
+TC-0023,VWO-9615,Verify campaigns UI rendering for standard user,Campaigns,P2,Major,ui;campaign;survey,User logged in as editor; VWO app accessible,"1. Navigate to Campaigns page
+2. Perform action
+3. Verify result",Campaigns returns valid response,Integration,pramod,Sprint-29,Draft
+TC-0024,VWO-7724,Verify surveys functionality for admin user,Surveys,P2,Major,login,User logged in as viewer; VWO app accessible,"1. Navigate to Surveys page
+2. Perform action
+3. Verify result",Surveys redirects properly,Negative,bappi,Sprint-28,Active
+TC-0025,VWO-6858,Verify surveys UI rendering for API client,Surveys,P0,Major,login;heatmap,User logged in as admin; VWO app accessible,"1. Navigate to Surveys page
+2. Perform action
+3. Verify result",Surveys displays correctly,Boundary,bappi,Sprint-24,Review
+TC-0026,VWO-7987,Verify heatmaps permission check for guest user,Heatmaps,P0,Blocker,dashboard,User logged in as admin; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps returns valid response,Functional,bappi,Sprint-22,Deprecated
+TC-0027,VWO-3666,Verify admin UI rendering for guest user,Admin,P2,Blocker,security,User logged in as editor; VWO app accessible,"1. Navigate to Admin page
+2. Perform action
+3. Verify result",Admin returns valid response,Regression,ankit,Sprint-21,Draft
+TC-0028,VWO-1757,Verify campaigns error handling for standard user,Campaigns,P2,Minor,dashboard;admin,User logged in as editor; VWO app accessible,"1. Navigate to Campaigns page
+2. Perform action
+3. Verify result",Campaigns redirects properly,Smoke,priya,Sprint-21,Draft
+TC-0029,VWO-8487,Verify login error handling for API client,Login,P2,Minor,report;survey;login,User logged in as editor; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login displays correctly,Integration,pramod,Sprint-29,Active
+TC-0030,VWO-4652,Verify reports validation for admin user,Reports,P3,Blocker,campaign;survey,User logged in as viewer; VWO app accessible,"1. Navigate to Reports page
+2. Perform action
+3. Verify result",Reports redirects properly,Functional,neha,Sprint-22,Review
+TC-0031,VWO-1959,Verify campaigns UI rendering for standard user,Campaigns,P3,Major,performance;security;report,User logged in as editor; VWO app accessible,"1. Navigate to Campaigns page
+2. Perform action
+3. Verify result",Campaigns shows error message,Boundary,bappi,Sprint-28,Review
+TC-0032,VWO-5510,Verify settings API response for guest user,Settings,P2,Blocker,login;admin;performance,User logged in as viewer; VWO app accessible,"1. Navigate to Settings page
+2. Perform action
+3. Verify result",Settings returns valid response,Integration,priya,Sprint-26,Active
+TC-0033,VWO-8207,Verify heatmaps API response for standard user,Heatmaps,P2,Critical,api,User logged in as viewer; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps saves successfully,Negative,neha,Sprint-21,Review
+TC-0034,VWO-2234,Verify login API response for standard user,Login,P0,Minor,security;auth;heatmap,User logged in as viewer; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login saves successfully,E2E,priya,Sprint-25,Deprecated
+TC-0035,VWO-7549,Verify dashboard API response for API client,Dashboard,P2,Blocker,report,User logged in as admin; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard returns valid response,Boundary,pramod,Sprint-28,Active
+TC-0036,VWO-4563,Verify surveys UI rendering for standard user,Surveys,P0,Major,survey;dashboard,User logged in as admin; VWO app accessible,"1. Navigate to Surveys page
+2. Perform action
+3. Verify result",Surveys returns valid response,E2E,priya,Sprint-29,Draft
+TC-0037,VWO-3618,Verify reports data persistence for admin user,Reports,P0,Minor,heatmap,User logged in as editor; VWO app accessible,"1. Navigate to Reports page
+2. Perform action
+3. Verify result",Reports shows error message,E2E,pramod,Sprint-21,Active
+TC-0038,VWO-4212,Verify admin state management for API client,Admin,P1,Blocker,report;performance,User logged in as editor; VWO app accessible,"1. Navigate to Admin page
+2. Perform action
+3. Verify result",Admin displays correctly,E2E,bappi,Sprint-23,Deprecated
+TC-0039,VWO-5679,Verify campaigns validation for admin user,Campaigns,P3,Minor,heatmap;survey,User logged in as editor; VWO app accessible,"1. Navigate to Campaigns page
+2. Perform action
+3. Verify result",Campaigns saves successfully,Negative,priya,Sprint-25,Deprecated
+TC-0040,VWO-7599,Verify reports state management for API client,Reports,P0,Critical,ui;security;admin,User logged in as viewer; VWO app accessible,"1. Navigate to Reports page
+2. Perform action
+3. Verify result",Reports returns valid response,Smoke,pramod,Sprint-24,Draft
+TC-0041,VWO-2779,Verify heatmaps error handling for admin user,Heatmaps,P3,Major,survey;auth;login,User logged in as viewer; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps redirects properly,E2E,priya,Sprint-22,Deprecated
+TC-0042,VWO-8440,Verify dashboard filter behavior for API client,Dashboard,P1,Critical,performance;security;ui,User logged in as editor; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard returns valid response,Smoke,pramod,Sprint-29,Draft
+TC-0043,VWO-1276,Verify heatmaps UI rendering for standard user,Heatmaps,P2,Critical,auth;survey,User logged in as admin; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps returns valid response,Functional,bappi,Sprint-22,Draft
+TC-0044,VWO-5069,Verify login UI rendering for guest user,Login,P3,Minor,report;auth,User logged in as editor; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login returns valid response,Regression,priya,Sprint-21,Draft
+TC-0045,VWO-3896,Verify login navigation for admin user,Login,P0,Major,dashboard;heatmap,User logged in as admin; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login displays correctly,Regression,neha,Sprint-28,Review
+TC-0046,VWO-8082,Verify dashboard state management for admin user,Dashboard,P0,Minor,security,User logged in as editor; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard returns valid response,Integration,bappi,Sprint-23,Deprecated
+TC-0047,VWO-3494,Verify heatmaps validation for API client,Heatmaps,P2,Critical,login,User logged in as admin; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps redirects properly,Boundary,ankit,Sprint-22,Draft
+TC-0048,VWO-4034,Verify campaigns UI rendering for admin user,Campaigns,P3,Critical,ui;report,User logged in as viewer; VWO app accessible,"1. Navigate to Campaigns page
+2. Perform action
+3. Verify result",Campaigns redirects properly,E2E,bappi,Sprint-22,Active
+TC-0049,VWO-1093,Verify heatmaps UI rendering for API client,Heatmaps,P3,Blocker,login;campaign;heatmap,User logged in as viewer; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps returns valid response,Negative,pramod,Sprint-24,Deprecated
+TC-0050,VWO-7662,Verify dashboard validation for admin user,Dashboard,P1,Minor,security,User logged in as admin; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard redirects properly,Negative,pramod,Sprint-24,Deprecated
+TC-0051,VWO-3972,Verify reports UI rendering for admin user,Reports,P1,Critical,survey;auth;ui,User logged in as admin; VWO app accessible,"1. Navigate to Reports page
+2. Perform action
+3. Verify result",Reports returns valid response,Regression,bappi,Sprint-26,Active
+TC-0052,VWO-1520,Verify heatmaps navigation for guest user,Heatmaps,P2,Critical,auth,User logged in as viewer; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps redirects properly,Functional,ankit,Sprint-21,Active
+TC-0053,VWO-6341,Verify dashboard state management for guest user,Dashboard,P0,Minor,security;campaign,User logged in as viewer; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard shows error message,Negative,pramod,Sprint-28,Draft
+TC-0054,VWO-3784,Verify campaigns filter behavior for standard user,Campaigns,P0,Minor,survey,User logged in as editor; VWO app accessible,"1. Navigate to Campaigns page
+2. Perform action
+3. Verify result",Campaigns redirects properly,Regression,priya,Sprint-24,Draft
+TC-0055,VWO-7545,Verify dashboard filter behavior for standard user,Dashboard,P3,Major,login;admin;campaign,User logged in as viewer; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard redirects properly,Smoke,ankit,Sprint-24,Deprecated
+TC-0056,VWO-6091,Verify heatmaps functionality for standard user,Heatmaps,P2,Minor,api;login;dashboard,User logged in as admin; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps shows error message,E2E,ankit,Sprint-29,Draft
+TC-0057,VWO-3093,Verify settings API response for standard user,Settings,P1,Major,login;api;dashboard,User logged in as admin; VWO app accessible,"1. Navigate to Settings page
+2. Perform action
+3. Verify result",Settings redirects properly,E2E,priya,Sprint-27,Draft
+TC-0058,VWO-4412,Verify login functionality for standard user,Login,P1,Blocker,security;login,User logged in as editor; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login shows error message,Regression,bappi,Sprint-22,Draft
+TC-0059,VWO-6664,Verify dashboard permission check for standard user,Dashboard,P0,Blocker,login;ui;api,User logged in as viewer; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard redirects properly,Smoke,bappi,Sprint-25,Deprecated
+TC-0060,VWO-3319,Verify settings navigation for API client,Settings,P1,Major,dashboard;campaign,User logged in as admin; VWO app accessible,"1. Navigate to Settings page
+2. Perform action
+3. Verify result",Settings displays correctly,E2E,neha,Sprint-21,Active
+TC-0061,VWO-7478,Verify admin UI rendering for guest user,Admin,P3,Critical,admin,User logged in as editor; VWO app accessible,"1. Navigate to Admin page
+2. Perform action
+3. Verify result",Admin redirects properly,Smoke,bappi,Sprint-29,Review
+TC-0062,VWO-5007,Verify surveys data persistence for admin user,Surveys,P1,Minor,dashboard;api;login,User logged in as admin; VWO app accessible,"1. Navigate to Surveys page
+2. Perform action
+3. Verify result",Surveys saves successfully,Integration,pramod,Sprint-24,Active
+TC-0063,VWO-5794,Verify login filter behavior for admin user,Login,P0,Major,campaign,User logged in as admin; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login shows error message,Boundary,bappi,Sprint-28,Active
+TC-0064,VWO-7906,Verify settings validation for admin user,Settings,P1,Blocker,survey;login,User logged in as viewer; VWO app accessible,"1. Navigate to Settings page
+2. Perform action
+3. Verify result",Settings returns valid response,Regression,priya,Sprint-28,Active
+TC-0065,VWO-9820,Verify surveys functionality for guest user,Surveys,P3,Minor,report;campaign,User logged in as editor; VWO app accessible,"1. Navigate to Surveys page
+2. Perform action
+3. Verify result",Surveys returns valid response,Integration,bappi,Sprint-29,Active
+TC-0066,VWO-9180,Verify login state management for guest user,Login,P2,Blocker,security,User logged in as editor; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login displays correctly,E2E,priya,Sprint-25,Draft
+TC-0067,VWO-1653,Verify heatmaps error handling for standard user,Heatmaps,P2,Minor,ui;auth,User logged in as editor; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps saves successfully,Boundary,ankit,Sprint-23,Review
+TC-0068,VWO-1898,Verify surveys navigation for guest user,Surveys,P0,Minor,api;performance,User logged in as admin; VWO app accessible,"1. Navigate to Surveys page
+2. Perform action
+3. Verify result",Surveys shows error message,E2E,neha,Sprint-27,Deprecated
+TC-0069,VWO-1381,Verify settings navigation for admin user,Settings,P2,Critical,api;admin;survey,User logged in as admin; VWO app accessible,"1. Navigate to Settings page
+2. Perform action
+3. Verify result",Settings returns valid response,Boundary,neha,Sprint-27,Deprecated
+TC-0070,VWO-7024,Verify login validation for standard user,Login,P1,Minor,heatmap;admin,User logged in as admin; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login shows error message,E2E,pramod,Sprint-21,Deprecated
+TC-0071,VWO-9325,Verify reports navigation for API client,Reports,P0,Minor,survey,User logged in as editor; VWO app accessible,"1. Navigate to Reports page
+2. Perform action
+3. Verify result",Reports displays correctly,Smoke,bappi,Sprint-23,Draft
+TC-0072,VWO-7791,Verify login permission check for admin user,Login,P0,Minor,ui,User logged in as editor; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login saves successfully,Boundary,pramod,Sprint-25,Review
+TC-0073,VWO-5841,Verify login permission check for guest user,Login,P2,Critical,report;campaign;heatmap,User logged in as admin; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login displays correctly,Integration,pramod,Sprint-27,Draft
+TC-0074,VWO-6441,Verify surveys API response for guest user,Surveys,P2,Critical,survey;login,User logged in as admin; VWO app accessible,"1. Navigate to Surveys page
+2. Perform action
+3. Verify result",Surveys shows error message,Negative,bappi,Sprint-27,Review
+TC-0075,VWO-4251,Verify heatmaps filter behavior for API client,Heatmaps,P3,Major,dashboard,User logged in as editor; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps shows error message,Functional,priya,Sprint-23,Deprecated
+TC-0076,VWO-3882,Verify campaigns API response for guest user,Campaigns,P3,Major,auth;login,User logged in as admin; VWO app accessible,"1. Navigate to Campaigns page
+2. Perform action
+3. Verify result",Campaigns shows error message,Regression,neha,Sprint-25,Active
+TC-0077,VWO-2794,Verify surveys permission check for API client,Surveys,P3,Major,campaign;admin;heatmap,User logged in as viewer; VWO app accessible,"1. Navigate to Surveys page
+2. Perform action
+3. Verify result",Surveys redirects properly,Integration,ankit,Sprint-24,Draft
+TC-0078,VWO-5440,Verify dashboard API response for API client,Dashboard,P2,Major,performance;security;ui,User logged in as admin; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard returns valid response,Functional,priya,Sprint-29,Review
+TC-0079,VWO-7256,Verify login filter behavior for API client,Login,P3,Blocker,performance,User logged in as viewer; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login redirects properly,Negative,priya,Sprint-26,Draft
+TC-0080,VWO-8402,Verify dashboard state management for admin user,Dashboard,P2,Major,security;ui;dashboard,User logged in as admin; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard saves successfully,Smoke,ankit,Sprint-25,Active
+TC-0081,VWO-2261,Verify surveys validation for guest user,Surveys,P1,Critical,heatmap,User logged in as admin; VWO app accessible,"1. Navigate to Surveys page
+2. Perform action
+3. Verify result",Surveys redirects properly,Regression,neha,Sprint-21,Draft
+TC-0082,VWO-7324,Verify settings error handling for admin user,Settings,P1,Minor,campaign;security;ui,User logged in as editor; VWO app accessible,"1. Navigate to Settings page
+2. Perform action
+3. Verify result",Settings returns valid response,Negative,pramod,Sprint-26,Draft
+TC-0083,VWO-9162,Verify heatmaps state management for guest user,Heatmaps,P2,Critical,admin;api,User logged in as admin; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps saves successfully,E2E,pramod,Sprint-28,Draft
+TC-0084,VWO-4678,Verify login UI rendering for standard user,Login,P0,Critical,auth;login;report,User logged in as editor; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login saves successfully,Negative,priya,Sprint-21,Draft
+TC-0085,VWO-8296,Verify heatmaps error handling for standard user,Heatmaps,P3,Blocker,dashboard,User logged in as editor; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps shows error message,E2E,ankit,Sprint-26,Draft
+TC-0086,VWO-6972,Verify campaigns UI rendering for standard user,Campaigns,P0,Minor,survey;auth,User logged in as viewer; VWO app accessible,"1. Navigate to Campaigns page
+2. Perform action
+3. Verify result",Campaigns returns valid response,E2E,pramod,Sprint-21,Draft
+TC-0087,VWO-6019,Verify dashboard UI rendering for API client,Dashboard,P3,Blocker,ui;api;admin,User logged in as admin; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard shows error message,Boundary,priya,Sprint-22,Deprecated
+TC-0088,VWO-1281,Verify reports filter behavior for API client,Reports,P2,Minor,api;campaign,User logged in as viewer; VWO app accessible,"1. Navigate to Reports page
+2. Perform action
+3. Verify result",Reports redirects properly,Boundary,ankit,Sprint-26,Active
+TC-0089,VWO-9199,Verify settings permission check for API client,Settings,P3,Blocker,auth;admin,User logged in as editor; VWO app accessible,"1. Navigate to Settings page
+2. Perform action
+3. Verify result",Settings returns valid response,Boundary,bappi,Sprint-22,Draft
+TC-0090,VWO-3992,Verify login state management for API client,Login,P0,Critical,admin;campaign,User logged in as admin; VWO app accessible,"1. Navigate to Login page
+2. Perform action
+3. Verify result",Login displays correctly,Functional,ankit,Sprint-23,Draft
+TC-0091,VWO-6320,Verify settings validation for admin user,Settings,P2,Major,dashboard,User logged in as editor; VWO app accessible,"1. Navigate to Settings page
+2. Perform action
+3. Verify result",Settings returns valid response,Functional,pramod,Sprint-23,Active
+TC-0092,VWO-8739,Verify admin UI rendering for guest user,Admin,P2,Major,security;report;performance,User logged in as admin; VWO app accessible,"1. Navigate to Admin page
+2. Perform action
+3. Verify result",Admin saves successfully,Boundary,neha,Sprint-26,Review
+TC-0093,VWO-1994,Verify heatmaps state management for standard user,Heatmaps,P3,Major,report,User logged in as viewer; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps shows error message,Smoke,neha,Sprint-23,Active
+TC-0094,VWO-7092,Verify settings validation for admin user,Settings,P3,Minor,campaign;heatmap;dashboard,User logged in as editor; VWO app accessible,"1. Navigate to Settings page
+2. Perform action
+3. Verify result",Settings displays correctly,Negative,pramod,Sprint-28,Deprecated
+TC-0095,VWO-9282,Verify dashboard navigation for API client,Dashboard,P0,Minor,api;survey,User logged in as viewer; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard shows error message,Negative,neha,Sprint-23,Active
+TC-0096,VWO-5496,Verify surveys state management for standard user,Surveys,P3,Critical,survey,User logged in as editor; VWO app accessible,"1. Navigate to Surveys page
+2. Perform action
+3. Verify result",Surveys redirects properly,Regression,bappi,Sprint-24,Active
+TC-0097,VWO-2619,Verify reports error handling for guest user,Reports,P2,Major,auth;campaign,User logged in as viewer; VWO app accessible,"1. Navigate to Reports page
+2. Perform action
+3. Verify result",Reports shows error message,Boundary,neha,Sprint-26,Review
+TC-0098,VWO-1355,Verify reports validation for admin user,Reports,P3,Minor,heatmap,User logged in as editor; VWO app accessible,"1. Navigate to Reports page
+2. Perform action
+3. Verify result",Reports shows error message,Regression,pramod,Sprint-24,Deprecated
+TC-0099,VWO-8396,Verify dashboard state management for standard user,Dashboard,P1,Critical,api;admin;heatmap,User logged in as editor; VWO app accessible,"1. Navigate to Dashboard page
+2. Perform action
+3. Verify result",Dashboard returns valid response,Regression,ankit,Sprint-25,Active
+TC-0100,VWO-8319,Verify heatmaps validation for standard user,Heatmaps,P2,Critical,admin;dashboard,User logged in as editor; VWO app accessible,"1. Navigate to Heatmaps page
+2. Perform action
+3. Verify result",Heatmaps shows error message,Smoke,pramod,Sprint-27,Review

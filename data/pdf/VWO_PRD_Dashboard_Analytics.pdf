@@ -1,0 +1,110 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 1455 >>
+stream
+BT
+/F1 10 Tf
+50 780 Td
+13 TL
+(=== VWO Dashboard & Analytics - Product Requirements Document ===) '
+(Product: VWO \(Visual Website Optimizer\)) '
+(Module: Dashboard & Analytics) '
+(Version: 3.8) '
+(Author: Product Team) '
+(Date: 2025-02-20) '
+() '
+(1. Overview) '
+(The VWO Dashboard provides a centralized view of all testing activities, visitor analytics, and campaign performance. It serves as the primary landing page after authentication.) '
+() '
+(2. Dashboard Widgets) '
+(2.1 Active Campaigns Widget) '
+(- Shows all running A/B tests, multivariate tests, and split URL tests) '
+(- Real-time visitor count per variation) '
+(- Conversion rate with confidence intervals) '
+(- Quick actions: pause, archive, view report) '
+() '
+(2.2 Visitor Analytics Widget) '
+(- Unique visitors \(daily/weekly/monthly trends\)) '
+(- Page views and average session duration) '
+(- Traffic source breakdown \(direct, organic, referral, paid\)) '
+(- Geographic distribution heatmap) '
+() '
+(2.3 Goal Tracking Widget) '
+(- Primary and secondary goals per campaign) '
+(- Conversion funnel visualization) '
+(- Revenue tracking \(for e-commerce goals\)) '
+(- Statistical significance indicator \(Bayesian engine\)) '
+() '
+(3. Filtering & Segmentation) '
+(- Date range picker with presets \(today, last 7/30/90 days, custom\)) '
+(- Segment by: device type, browser, OS, geography, custom attributes) '
+(- Compare: current vs previous period) '
+(- Save custom filter presets) '
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 1176 >>
+stream
+BT
+/F1 10 Tf
+50 780 Td
+13 TL
+(=== Real-time Features & Data Pipeline ===) '
+(4. Real-time Features) '
+(4.1 Live Visitor Stream) '
+(- WebSocket connection for real-time updates) '
+(- Shows current active visitors with: page URL, referrer, device, location) '
+(- Auto-refresh interval: 5 seconds) '
+(- Maximum display: 100 most recent visitors) '
+() '
+(4.2 Alert System) '
+(- Configurable alerts for: traffic spikes, conversion drops, campaign errors) '
+(- Delivery: in-app notification, email, Slack webhook) '
+(- Threshold-based: percentage change or absolute value) '
+() '
+(5. Data Pipeline) '
+(- Event ingestion: 50,000 events/second capacity) '
+(- Processing latency: < 30 seconds from event to dashboard) '
+(- Data retention: 2 years \(Enterprise\), 1 year \(Pro\), 6 months \(Starter\)) '
+(- Export formats: CSV, JSON, Google Sheets integration) '
+() '
+(6. API Endpoints) '
+(- GET /api/v2/dashboard/summary - Dashboard overview data) '
+(- GET /api/v2/dashboard/campaigns - Active campaigns list) '
+(- GET /api/v2/dashboard/visitors - Visitor analytics) '
+(- GET /api/v2/dashboard/goals - Goal performance data) '
+(- WS /api/v2/dashboard/live - WebSocket live stream) '
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000001698 00000 n 
+0000001824 00000 n 
+0000003052 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3178
+%%EOF
