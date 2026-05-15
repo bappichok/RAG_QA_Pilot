@@ -10,28 +10,39 @@ from pathlib import Path
 from backend.lib.settings import get_settings
 from backend.lib.chunking_md_pdf import chunk_jira_md
 from backend.lib.embeddings import encode
-from backend.lib.qdrant_store import upsert_chunks, delete_collection, ensure_collection
+from backend.lib.qdrant_store import upsert_chunks, delete_collection, ensure_collection, delete_by_payload_match
 
 log = logging.getLogger(__name__)
 COLLECTION = "vwo_bugs"
 
 
-def ingest(reset: bool = True) -> int:
+def ingest(target_file: str | None = None, reset: bool = True) -> int:
     cfg = get_settings()
     md_dir = Path(cfg.jira_md_dir)
 
-    if not md_dir.exists():
-        log.warning(f"JIRA markdown dir not found at {md_dir}. Skipping.")
-        return 0
-
-    if reset:
-        delete_collection(COLLECTION)
     ensure_collection(COLLECTION)
 
-    md_files = list(md_dir.glob("Bug_VWO_*.md")) + list(md_dir.glob("Bug_*.md"))
-    # Deduplicate
-    md_files = list({f.resolve(): f for f in md_files}.values())
-    log.info(f"Found {len(md_files)} JIRA bug files in {md_dir}")
+    if target_file:
+        fpath = Path(target_file)
+        if not fpath.exists():
+            log.error(f"Target file {target_file} not found.")
+            return 0
+        md_files = [fpath]
+        delete_by_payload_match(COLLECTION, "source_path", str(fpath.resolve()))
+        log.info(f"Incremental update for {fpath.name}")
+    else:
+        if not md_dir.exists():
+            log.warning(f"JIRA markdown dir not found at {md_dir}. Skipping.")
+            return 0
+
+        if reset:
+            delete_collection(COLLECTION)
+            ensure_collection(COLLECTION)
+
+        md_files = list(md_dir.glob("*.md"))
+        # Deduplicate
+        md_files = list({f.resolve(): f for f in md_files}.values())
+        log.info(f"Found {len(md_files)} JIRA bug files in {md_dir}")
 
     all_chunks = []
     for fpath in md_files:

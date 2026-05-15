@@ -218,13 +218,13 @@ async def ingest_source(source: str, target_file: str | None = None):
             count = ingest(target_file=target_file, reset=False if target_file else True)
         elif source == "testcases":
             from backend.ingest.ingest_testcases import ingest
-            count = ingest(reset=True)  # Always full reset for monolithic Excel
+            count = ingest(target_file=target_file, reset=False if target_file else True)
         elif source == "pdfs":
             from backend.ingest.ingest_pdfs import ingest
             count = ingest(target_file=target_file, reset=False if target_file else True)
         elif source == "jira":
             from backend.ingest.ingest_jira import ingest
-            count = ingest(reset=True)  # Always full reset for Jira folder
+            count = ingest(target_file=target_file, reset=False if target_file else True)
         else:
             count = 0
 

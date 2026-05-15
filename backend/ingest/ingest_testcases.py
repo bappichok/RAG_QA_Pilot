@@ -9,21 +9,32 @@ import logging
 from backend.lib.settings import get_settings
 from backend.lib.chunking_text import chunk_testcases_csv
 from backend.lib.embeddings import encode
-from backend.lib.qdrant_store import upsert_chunks, delete_collection, ensure_collection
+from backend.lib.qdrant_store import upsert_chunks, delete_collection, ensure_collection, delete_by_payload_match
 
 log = logging.getLogger(__name__)
 COLLECTION = "vwo_testcases"
 
 
-def ingest(reset: bool = True) -> int:
+def ingest(target_file: str | None = None, reset: bool = True) -> int:
     cfg = get_settings()
 
-    if reset:
-        delete_collection(COLLECTION)
     ensure_collection(COLLECTION)
 
-    csv_dir = Path(cfg.csv_dir)
-    csv_files = list(csv_dir.glob("*.csv"))
+    if target_file:
+        fpath = Path(target_file)
+        if not fpath.exists():
+            log.error(f"Target file {target_file} not found.")
+            return 0
+        csv_files = [fpath]
+        delete_by_payload_match(COLLECTION, "source_path", str(fpath.resolve()))
+        log.info(f"Incremental update for {fpath.name}")
+    else:
+        if reset:
+            delete_collection(COLLECTION)
+            ensure_collection(COLLECTION)
+
+        csv_dir = Path(cfg.csv_dir)
+        csv_files = list(csv_dir.glob("*.csv"))
     
     chunks = []
     for fpath in csv_files:
