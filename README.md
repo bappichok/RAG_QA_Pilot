@@ -39,6 +39,14 @@ User query + chat history
   → SSE → React frontend with expandable source cards
 ```
 
+## Key Features
+
+- **UI Document Upload**: Upload PDFs, Excel test cases, JIRA bugs, or source code directly from the React UI sidebar.
+- **Incremental Vector Ingestion**: Uploading a single file surgical updates *only* that file's chunks in the Qdrant database instead of wiping the whole collection. This makes updates instantaneous.
+- **Clear Chat**: Clear chat history instantly using the trash bin icon to reset the session context.
+- **Automated Scheduler**: A background python scheduler script (`scheduler_job.py`) syncs the vector DB with disk files automatically on a regular interval.
+- **Hybrid RRF Search**: Combines Dense (Semantic) and Sparse (Keyword) matching using BGE-M3 for state-of-the-art retrieval.
+
 ## Tech Stack
 
 | Component | Technology |
@@ -101,7 +109,8 @@ Open **http://localhost:5173** 🚀
 | Method | Endpoint | Description |
 |--------|---------|-------------|
 | POST | `/api/chat` | SSE streaming chat (query + history → cited answer) |
-| POST | `/api/ingest/{source}` | Trigger ingest: selenium, playwright, testcases, pdfs, jira, all |
+| POST | `/api/ingest/{source}` | Trigger ingest: selenium, playwright, testcases, pdfs, jira, all. (Accepts optional `?target_file=` query param for incremental ingest) |
+| POST | `/api/upload/{collection}` | Accepts raw binary file uploads from the UI and immediately triggers incremental ingestion |
 | GET | `/api/health` | Collection counts + system status |
 
 ## Smoke Test Questions
